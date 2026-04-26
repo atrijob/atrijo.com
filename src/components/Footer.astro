@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="footer-inner container-wide">
+    <span class="muted">© {year} Atrijo Bhattacharyya</span>
+    <span class="muted">Built with Astro</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    margin-top: 6rem;
+    padding-block: 1.75rem;
+    font-size: 0.875rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

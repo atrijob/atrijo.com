@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, getPostBySlug } from '../../lib/sanity';
+import { toHTML } from '@portabletext/to-html';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug as string);
+
+if (!post) {
+  return Astro.redirect('/blog');
+}
+
+const dateLabel = post.publishedAt
+  ? new Date(post.publishedAt).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+  : '';
+
+const bodyHtml = post.body ? toHTML(post.body) : '';
+---
+<BaseLayout title={post.title} description={post.excerpt}>
+  <article class="post container">
+    <header class="post-head">
+      <p class="back muted"><a href="/blog">← All writing</a></p>
+      <h1>{post.title}</h1>
+      {dateLabel && <time class="muted">{dateLabel}</time>}
+    </header>
+
+    {post.coverImage?.url && (
+      <img class="cover" src={post.coverImage.url} alt={post.coverImage.alt ?? ''} />
+    )}
+
+    <div class="body" set:html={bodyHtml}></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+  }
+  .post-head {
+    margin-bottom: 2.5rem;
+  }
+  .back a { font-size: 0.9rem; border-bottom: none; }
+  .back a:hover { color: var(--accent); }
+  .post-head h1 {
+    margin-block: 1rem 0.5rem;
+  }
+  .cover {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-block: 2rem;
+  }
+  .body :global(h2) { margin-block: 2rem 0.5rem; }
+  .body :global(h3) { margin-block: 1.5rem 0.4rem; }
+  .body :global(p) { margin-block: 0.85rem; }
+  .body :global(ul), .body :global(ol) {
+    margin-block: 0.85rem;
+    padding-left: 1.5rem;
+  }
+  .body :global(li) { margin-bottom: 0.4rem; }
+  .body :global(blockquote) {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-block: 1.5rem;
+  }
+  .body :global(a) {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+  }
+  .body :global(code) {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.9em;
+    background: var(--line);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .body :global(pre) {
+    background: var(--line);
+    padding: 1rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin-block: 1.5rem;
+  }
+  .body :global(pre code) {
+    background: none;
+    padding: 0;
+  }
+  .body :global(img) {
+    border-radius: var(--radius);
+    margin-block: 1.5rem;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  excerpt?: string;
+  publishedAt?: string;
+}
+const { href, title, excerpt, publishedAt } = Astro.props;
+const dateLabel = publishedAt
+  ? new Date(publishedAt).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })
+  : null;
+---
+<a href={href} class="card">
+  <article>
+    {dateLabel && <time class="date muted">{dateLabel}</time>}
+    <h3 class="title">{title}</h3>
+    {excerpt && <p class="excerpt muted">{excerpt}</p>}
+  </article>
+</a>
+
+<style>
+  .card {
+    display: block;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.75rem;
+    transition: padding-left 0.2s ease;
+  }
+  .card:hover { padding-left: 0.5rem; color: inherit; }
+  .card:hover .title { color: var(--accent); }
+  .date {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .title {
+    margin-bottom: 0.5rem;
+    transition: color 0.15s ease;
+  }
+  .excerpt {
+    font-size: 0.98rem;
+    margin: 0;
+  }
+</style>

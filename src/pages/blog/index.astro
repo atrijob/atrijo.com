@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getAllPosts, sanityConfigured } from '../../lib/sanity';
+
+const posts = await getAllPosts();
+---
+<BaseLayout title="Writing" description="Essays and notes by Atrijo Bhattacharyya.">
+  <section class="head container">
+    <h1>Writing</h1>
+    <p class="muted">Essays, notes, and longer thinking.</p>
+  </section>
+
+  <section class="list container">
+    {posts.length === 0 ? (
+      <div class="empty">
+        {sanityConfigured ? (
+          <p class="muted">No posts yet. New writing will appear here.</p>
+        ) : (
+          <p class="muted">
+            Sanity is not configured yet. Set <code>SANITY_PROJECT_ID</code> in <code>.env</code> and create posts in
+            the Sanity Studio (<code>cd sanity &amp;&amp; npm run dev</code>).
+          </p>
+        )}
+      </div>
+    ) : (
+      posts.map((p) => (
+        <BlogCard
+          href={`/blog/${p.slug}`}
+          title={p.title}
+          excerpt={p.excerpt}
+          publishedAt={p.publishedAt}
+        />
+      ))
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .head { padding-top: 4rem; padding-bottom: 2rem; }
+  .head p { margin-top: 0.5rem; }
+  .list { padding-bottom: 4rem; }
+  .empty {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.9em;
+    background: var(--line);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+</style>

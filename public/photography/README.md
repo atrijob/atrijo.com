@@ -1,0 +1,1 @@
+Drop `.jpg`, `.jpeg`, `.png`, or `.webp` files here. They show up on `/photography` automatically — no code changes needed. File names are used as alt text by default; rename files descriptively (e.g. `oxford-dawn.jpg`).

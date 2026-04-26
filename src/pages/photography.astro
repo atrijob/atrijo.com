@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getPhotos } from '../lib/photos';
+
+const photos = getPhotos();
+---
+<BaseLayout title="Photography" description="Photographs by Atrijo Bhattacharyya.">
+  <section class="head container">
+    <h1>Photography</h1>
+    <p class="muted">Moments worth keeping.</p>
+  </section>
+  <section class="container-wide">
+    <PhotoGrid photos={photos} />
+  </section>
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .head {
+    padding-top: 4rem;
+    padding-bottom: 2.5rem;
+  }
+  .head p {
+    margin-top: 0.5rem;
+  }
+</style>

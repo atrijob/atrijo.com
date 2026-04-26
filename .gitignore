@@ -1,0 +1,21 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.local
+.env.production
+
+# sanity
+sanity/dist/
+sanity/.sanity/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log

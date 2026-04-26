@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllPosts } from '../lib/sanity';
+
+const recentPosts = (await getAllPosts()).slice(0, 3);
+---
+<BaseLayout title="Atrijo Bhattacharyya" description="Atrijo Bhattacharyya — student, writer, photographer.">
+  <section class="hero container">
+    <p class="kicker muted">Atrijo Bhattacharyya</p>
+    <h1>
+      Reading the world<br />
+      one frame at a time.
+    </h1>
+    <p class="lede">
+      Economics &amp; Management at Oxford. I write about markets, build small things, and take photographs
+      between lectures.
+    </p>
+    <div class="actions">
+      <a href="/blog" class="btn btn-primary">Read writing</a>
+      <a href="/photography" class="btn">See photography</a>
+      <a href="/resume" class="btn">Resume</a>
+    </div>
+  </section>
+
+  {recentPosts.length > 0 && (
+    <section class="recent container">
+      <h2>Recent writing</h2>
+      <ul class="list">
+        {recentPosts.map((p) => {
+          const d = p.publishedAt
+            ? new Date(p.publishedAt).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })
+            : '';
+          return (
+            <li>
+              <a href={`/blog/${p.slug}`} class="row">
+                <span class="row-title">{p.title}</span>
+                <span class="row-date muted">{d}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <a href="/blog" class="more muted">All writing →</a>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: clamp(4rem, 12vh, 8rem);
+    padding-bottom: 3rem;
+  }
+  .kicker {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 56ch;
+    margin-top: 1.5rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .recent {
+    margin-top: 4rem;
+  }
+  .recent h2 {
+    margin-bottom: 1rem;
+  }
+  .list {
+    list-style: none;
+  }
+  .list li + li {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: none;
+  }
+  .row:hover .row-title {
+    color: var(--accent);
+  }
+  .row-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    transition: color 0.15s ease;
+  }
+  .row-date {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    border-bottom: none;
+  }
+  .more:hover { color: var(--accent); }
+</style>

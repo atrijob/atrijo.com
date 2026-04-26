@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Not found">
+  <section class="container nf">
+    <p class="kicker muted">404</p>
+    <h1>This page wandered off.</h1>
+    <p class="muted">Try the <a href="/">home page</a> or <a href="/blog">latest writing</a>.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: 8rem;
+    text-align: center;
+  }
+  .kicker {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .nf p:last-child { margin-top: 1rem; }
+</style>
